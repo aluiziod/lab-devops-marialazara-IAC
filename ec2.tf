@@ -4,6 +4,7 @@ resource "aws_instance" "website_server" {
   key_name               = "aluizio-studies-keypair-us-east2"
   vpc_security_group_ids = [aws_security_group.website_sg.id]
   iam_instance_profile   = "ECR-EC2-Role"
+  user_data = file("user_data.sh")
 
   tags = {
     Name        = "website-server"
